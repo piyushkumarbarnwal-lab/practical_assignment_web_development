@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Even Odd Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #222;
+        }
+
+        .result span {
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Even & Odd Counter</h2>
+
+        <input type="text" id="numbers" placeholder="Enter numbers like: 1,2,3,4,5">
+
+        <button onclick="countEvenOdd()">Count Numbers</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function countEvenOdd() {
+            let input = document.getElementById("numbers").value;
+
+            
+            let numArray = input.split(",");
+
+            let evenCount = 0;
+            let oddCount = 0;
+
+            for (let i = 0; i < numArray.length; i++) {
+                let num = parseInt(numArray[i].trim());
+
+                if (!isNaN(num)) {
+                    if (num % 2 === 0) {
+                        evenCount++;
+                    } else {
+                        oddCount++;
+                    }
+                }
+            }
+
+            document.getElementById("result").innerHTML =
+                "Total Numbers: <span>" + (evenCount + oddCount) + "</span><br>" +
+                "Even Numbers: <span>" + evenCount + "</span><br>" +
+                "Odd Numbers: <span>" + oddCount + "</span>";
+        }
+    </script>
+
+</body>
+</html>
